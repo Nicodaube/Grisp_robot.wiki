@@ -167,12 +167,3 @@ Now, we will install the GRISP toolchain. Due to an issue when trying to build t
 In the rebar.config, you can then modify the toolchain path like so : ![alt text](./image_md/toolchain.png)
 
 Now, modify all the rebar.config file to suit your path and your OTP version. 
-
-## Deploying the software to an SD card
-
-go to the balancing_robot directory and run the following command :
-
-```bash
-rebar3 grisp build
-rebar3 grisp deploy
-```

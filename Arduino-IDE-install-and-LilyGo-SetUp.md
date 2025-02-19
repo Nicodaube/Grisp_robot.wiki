@@ -1,5 +1,3 @@
-# LilyGo robot software Installation (Ubuntu)
-
 ## Arduino IDE Installation
 
 First download the Arduino IDE AppImage from [this](https://www.arduino.cc/en/software) page

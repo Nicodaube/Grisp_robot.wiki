@@ -14,7 +14,7 @@ First, be sure you have the latest version of all the basic packages:
 ```bash
 sudo apt-get update
 sudo apt-get upgrade
-sudo apt install -y libncurses5-dev libncursesw5-dev curl build-essential libssl-dev
+sudo apt install -y libncurses5-dev libncursesw5-dev curl build-essential libssl-dev default-jdk
 ```
 
 ### Installing Kerl

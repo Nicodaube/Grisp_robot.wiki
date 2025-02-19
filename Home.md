@@ -1,3 +1,4 @@
 # Index
 
-[Basic Requirements](https://www.google.com/search?client=ubuntu-sn&channel=fs&q=How+to+build+a+wiki+on+github)
+[Basic Requirements](https://github.com/Nicodaube/balancing_robot/wiki/Basic-Requirements)
+[Arduino IDE installation](https://github.com/Nicodaube/balancing_robot/wiki/LilyGo-SetUp-and-code-Upload)

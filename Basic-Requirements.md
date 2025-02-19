@@ -157,13 +157,3 @@ rebar3 plugins upgrade rebar3_grisp
 ```
 
 At this point you should be able to deploy the demo app in the grisp tutorials.
-
-## Requirements for the balancing robot
-
-For the Lilygo code deployment, see [this](https://github.com/Nicodaube/Robot/blob/main/lilygo_robot_code/lilyGO_tuto.md) other repository. It contains all the code and the tutorials to setup your two LilyGo.
-
-Now, we will install the GRISP toolchain. Due to an issue when trying to build the toolchain with the docker image, we will use a prebuilt image of the toolchain, available [here](https://github.com/grisp/grisp/wiki/Building-the-VM-from-source#use).
-
-In the rebar.config, you can then modify the toolchain path like so : ![alt text](./image_md/toolchain.png)
-
-Now, modify all the rebar.config file to suit your path and your OTP version. 

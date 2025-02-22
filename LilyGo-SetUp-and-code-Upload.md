@@ -23,7 +23,7 @@ Normally you can find it on the Sketch -> include librairy -> manage librairy da
 
 ## Uploading Code onto LilyGO
 Grant yourself the permissions to write to the LilyGO
-:warning: your computer will reboot
+:bangbang: your computer will reboot
 ```bash
 sudo usermod -aG dialout $(whoami)
 sudo usermod -aG uucp $(whoami)

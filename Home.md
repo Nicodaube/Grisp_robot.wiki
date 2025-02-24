@@ -1,9 +1,9 @@
 # Index
 
-## Software requirements
+## Robot Construction
+* :pushpin: [Material Requirements](https://github.com/Nicodaube/balancing_robot/wiki/Material-requirements)
+
+## Softwares Installations
 * :pushpin: [Basic Requirements](https://github.com/Nicodaube/balancing_robot/wiki/Basic-Requirements)
 * :pushpin: [Deploy Software](https://github.com/Nicodaube/balancing_robot/wiki/Deploy-Software)
 * :pushpin: [LilyGo Setup and code upload](https://github.com/Nicodaube/balancing_robot/wiki/LilyGo-SetUp-and-code-Upload)
-
-## Robot Construction
-* :pushpin: [Material Requirements](https://github.com/Nicodaube/balancing_robot/wiki/Material-requirements)

@@ -6,4 +6,4 @@
 * :pushpin: [LilyGo Setup and code upload](https://github.com/Nicodaube/balancing_robot/wiki/LilyGo-SetUp-and-code-Upload)
 
 ## Robot Construction
-* :pushpin: [
+* :pushpin: [Material Requirements](https://github.com/Nicodaube/balancing_robot/wiki/Material-requirements)

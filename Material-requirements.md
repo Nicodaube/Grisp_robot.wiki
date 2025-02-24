@@ -17,4 +17,9 @@ Here you will find all the links to buy the mechanical parts :
 ### Electrical Hardware to buy/build
 
 * **2** [Buck Converters](https://www.amazon.com.be/AZ-Delivery-Convertisseur-Abaisseur-Affichage-num%C3%A9rique/dp/B08T1ZR6XG)
-* **2** [LilyGO TTGO T3 LoRa32 (433MhZ)](https://www.tinytronics.nl/nl/development-boards/microcontroller-boards/met-lora/lilygo-ttgo-t3-lora32-433mhz-v1.6.1-esp32)
+* **2** [LilyGO TTGO T3 LoRa32 (433MhZ)](https://www.tinytronics.nl/nl/development-boards/microcontroller-boards/met-lora/lilygo-ttgo-t3-lora32-433mhz-v1.6.1-esp32) (1 on the robot, 1 on the computer for input control)
+* **1** [GRiSP2 board](https://grisp.myshopify.com/collections/frontpage/products/pre-order-grisp-2)
+* **1** [Pmod Nav](https://digilent.com/reference/pmod/pmodnav/start?srsltid=AfmBOorySWC_4m5Za0BrowpHZIm_TMKzmPd9wu8QdptlOoC9d9eNgrAF)
+* **1** [12V battery](https://www.masolise.com/fr/12v-lifepo4/35-b12003l.html)
+* **2** [Micro USB cables](https://www.amazon.com.be/CERRXIAN-C%C3%A2ble-micro-angle-
+gauche/dp/B071KWZBL3)

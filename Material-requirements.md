@@ -21,5 +21,4 @@ Here you will find all the links to buy the mechanical parts :
 * **1** [GRiSP2 board](https://grisp.myshopify.com/collections/frontpage/products/pre-order-grisp-2)
 * **1** [Pmod Nav](https://digilent.com/reference/pmod/pmodnav/start?srsltid=AfmBOorySWC_4m5Za0BrowpHZIm_TMKzmPd9wu8QdptlOoC9d9eNgrAF)
 * **1** [12V battery](https://www.masolise.com/fr/12v-lifepo4/35-b12003l.html)
-* **2** [Micro USB cables](https://www.amazon.com.be/CERRXIAN-C%C3%A2ble-micro-angle-
-gauche/dp/B071KWZBL3)
+* **2** [Micro USB cables](https://www.amazon.com.be/CERRXIAN-C%C3%A2ble-micro-angle-gauche/dp/B071KWZBL3)

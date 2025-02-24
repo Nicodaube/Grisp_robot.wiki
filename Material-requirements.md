@@ -13,6 +13,9 @@ Here you will find all the links to buy the mechanical parts :
 * **3** [Stepper motors (nema 17 39)](https://www.amazon.com.be/STEPPERONLINE-bipolaire-connecteur-imprimante-fraiseuse/dp/B0B38GHRH8?language=fr_BE)
 * **2** [Wheels + tyres](https://eu.robotshop.com/fr/products/roue-70mm-en-aluminium-alesage-5mm)
 * **2** [Stepper motor attachements](https://www.amazon.com.be/QWORK-pi%C3%A8ces-Support-Moteur-montage/dp/B09QLYLXFZ)
+* **?** Some M4x10, M4x150 screws, nuts and washer
+* **?** Some M3x10, M3x35, M3x6 screws, nuts and washer
+* **?** Some M2x10 screws and nuts
 
 ### Electrical Hardware to buy/build
 

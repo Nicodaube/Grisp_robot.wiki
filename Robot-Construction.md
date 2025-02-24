@@ -1,4 +1,13 @@
 ## Material
 
 ### Frame
-First, you will need to get all the pieces to build the frame of the robot. You will find all the necessary files for the laser cuts [here](https://github.com/Nicodaube/Robot/tree/main/prototype_files/Laser) and all the files for the 3d prints [here](https://github.com/Nicodaube/Robot/tree/main/prototype_files/3D). 
+First, you will need to get all the pieces to build the frame of the robot. You will find all the necessary files for the laser cuts [here](https://github.com/Nicodaube/balancing_robot/tree/main/Robot_construction/Laser) and all the files for the 3d prints [here](https://github.com/Nicodaube/balancing_robot/tree/main/Robot_construction/3D). 
+
+At the end, you should have :
+* **11** laser cut wooden pieces
+* **13** 3D printed PLA pieces
+
+### Mechanical Hardware to buy : 
+
+Here you will find all the links to buy the mechanical parts : 
+* **3** Stepper motors ([nema 17 39](https://www.amazon.com.be/STEPPERONLINE-bipolaire-connecteur-imprimante-fraiseuse/dp/B0B38GHRH8?language=fr_BE))

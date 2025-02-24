@@ -1,7 +1,7 @@
 ## Material
 
 ### Frame
-First, you will need to get all the pieces to build the frame of the robot. You will find all the necessary files for the laser cuts [here](https://github.com/Nicodaube/balancing_robot/tree/main/Robot_construction/Laser) and all the files for the 3d prints [here](https://github.com/Nicodaube/balancing_robot/tree/main/Robot_construction/3D). 
+First, you will need to get all the pieces to build the frame of the robot. You will find all the necessary files for the laser cuts [here](https://github.com/Nicodaube/Grisp_robot/tree/main/Hardware_robot/Printing_files/Laser) and all the files for the 3d prints [here](https://github.com/Nicodaube/Grisp_robot/tree/main/Hardware_robot/Printing_files/3D). 
 
 At the end, you should have :
 * **11** laser cut wooden pieces

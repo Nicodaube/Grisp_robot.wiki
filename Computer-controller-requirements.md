@@ -23,3 +23,5 @@ If you note a problem where python can't find pygame-gui, a quick fix is to unin
 Once everything is done, you should be able to run the UI. 
 :exclamation:  Beware that you need to have your LilyGo plugged in via USB to be able to run the code :exclamation: 
 :exclamation:  Sometimes the code doesn't run due to bad serial connection with the LilyGO (problem with `int(message)`) just rerun the code and it will eventually work :exclamation: 
+
+See [here]() to find the complete tutorial on how to use the controller.

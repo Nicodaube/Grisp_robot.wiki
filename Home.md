@@ -7,3 +7,7 @@
 * :pushpin: [Basic Requirements](https://github.com/Nicodaube/balancing_robot/wiki/Basic-Requirements)
 * :pushpin: [Deploy Software](https://github.com/Nicodaube/balancing_robot/wiki/Deploy-Software)
 * :pushpin: [LilyGo Setup and code upload](https://github.com/Nicodaube/balancing_robot/wiki/LilyGo-SetUp-and-code-Upload)
+
+## Controller
+* :pushpin: [Installing environment](https://github.com/Nicodaube/Grisp_robot/wiki/Controller-Tutorial)
+* :pushpin: [Robot Control](https://github.com/Nicodaube/Grisp_robot/wiki/Controller-Tutorial)

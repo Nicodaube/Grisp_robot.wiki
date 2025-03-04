@@ -9,4 +9,3 @@ On the top in the middle of the screen, you will see a green dot. This green dot
 * **k** : Pass directly to the Kalman filter.
 * **c** : Pass directly to the complementary filter.
 
- 

@@ -10,4 +10,4 @@
 
 ## Controller
 * :pushpin: [Installing environment](https://github.com/Nicodaube/Grisp_robot/wiki/Controller-Tutorial)
-* :pushpin: [Robot Control](https://github.com/Nicodaube/Grisp_robot/wiki/Controller-Tutorial)
+* :pushpin: [Robot Controller tutorial](https://github.com/Nicodaube/Grisp_robot/wiki/Controller-Tutorial)

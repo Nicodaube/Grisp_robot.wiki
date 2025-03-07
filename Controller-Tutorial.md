@@ -17,3 +17,5 @@ The controller allows to create a system of rooms. To create a room, simply clic
 
 <img src="https://github.com/Nicodaube/Grisp_robot/blob/main/Wiki_images/GIFS/add_room.gif" alt="Adding Room" width="600"/>
 
+Then, you can add some more by clicking on the plus signs on each edge of the rooms. You can also add sensors, to indicate on which wall you installed the sensors.
+

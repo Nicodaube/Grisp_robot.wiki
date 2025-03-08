@@ -20,7 +20,7 @@ You will need to invert two cables on the motors cables. Invert the blue and the
 
 :bell: Advice : It can of course be done on either side of the cable, but can be easier to do on the black connector. Using a small flat screwdriver, gently pull up the small plastic latch. While doing that, pull the cable out. You can then reinsert it easily. When you hear the second click, you're done.
 
-<img src="https://github.com/Nicodaube/Grisp_robot/blob/main/Wiki_images/img/motor_cables.png" alt="PCB" width="600"/>
+<img src="https://github.com/Nicodaube/Grisp_robot/blob/main/Wiki_images/img/motor_cables.png" alt="PCB" width="300"/>
 
 You will also need to modify the USB cables you bought. Use tin soldering to extend the cable, just keeping the micro-USB part.
 

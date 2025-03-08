@@ -1,6 +1,3 @@
-## Hardware Files
-All the non GRiSP related files as well as the prototyping files are in this directory : https://github.com/7dric/Opensource_self_balancing_robot
-
 ## Disclaimer
 
 This is what worked for us, no assurance it will work for anybody with other packages and dependencies version. Don't hesitate to follow the tutorials on the [grisp wiki page](https://github.com/grisp/grisp/wiki) and to join the GRiSP slack if you have any question.

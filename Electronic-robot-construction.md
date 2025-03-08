@@ -6,7 +6,7 @@ In order to build the auto balanced robot, you will need to construct its electr
 
 The custom PCB does not come with the electricity inputs (on J3) and the male pins. You will then need to put pins on all J1, J2, J4, J5 using a small soldering Iron.
 
-<img src="https://github.com/Nicodaube/Grisp_robot/blob/main/Wiki_images/GIFS/move_ctrl.gif" alt="Control" width="600"/>
+<img src="https://github.com/Nicodaube/Grisp_robot/blob/main/Wiki_images/img/PCB.png" alt="PCB" width="600"/>
 
 Once its done, add the stepper drivers to the board. Don't forget to but the radiators on, it can get pretty hot.
 
@@ -19,6 +19,8 @@ First, take the two buck converters and plug them to an electrical source (12V, 
 You will need to invert two cables on the motors cables. Invert the blue and the green ones. 
 
 :bell: Advice : It can of course be done on either side of the cable, but can be easier to do on the black connector. Using a small flat screwdriver, gently pull up the small plastic latch. While doing that, pull the cable out. You can then reinsert it easily. When you hear the second click, you're done.
+
+<img src="https://github.com/Nicodaube/Grisp_robot/blob/main/Wiki_images/img/motor_cables.png" alt="PCB" width="600"/>
 
 You will also need to modify the USB cables you bought. Use tin soldering to extend the cable, just keeping the micro-USB part.
 

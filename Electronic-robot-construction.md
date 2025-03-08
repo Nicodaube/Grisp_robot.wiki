@@ -6,7 +6,7 @@ In order to build the auto balanced robot, you will need to construct its electr
 
 The custom PCB does not come with the electricity inputs (on J3) and the male pins. You will then need to put pins on all J1, J2, J4, J5 using a small soldering Iron.
 
-<img src="https://github.com/Nicodaube/Grisp_robot/blob/main/Wiki_images/img/PCB.png" alt="PCB" width="600"/>
+<img src="https://github.com/Nicodaube/Grisp_robot/blob/main/Wiki_images/img/PCB.png" alt="PCB" width="300"/>
 
 Once its done, add the stepper drivers to the board. Don't forget to but the radiators on, it can get pretty hot.
 

@@ -11,5 +11,5 @@
 * :pushpin: [LilyGo Setup and code upload](https://github.com/Nicodaube/balancing_robot/wiki/LilyGo-SetUp-and-code-Upload)
 
 ## Controller
-* :pushpin: [Installing environment](https://github.com/Nicodaube/Grisp_robot/wiki/Controller-Tutorial)
+* :pushpin: [Installing environment](https://github.com/Nicodaube/Grisp_robot/wiki/Computer-controller-requirements)
 * :pushpin: [Robot Controller tutorial](https://github.com/Nicodaube/Grisp_robot/wiki/Controller-Tutorial)

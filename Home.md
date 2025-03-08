@@ -2,8 +2,8 @@
 
 ## Robot Construction
 * :pushpin: [Material Requirements](https://github.com/Nicodaube/balancing_robot/wiki/Material-requirements)
-* :pushpin: [Electrical setup](https://github.com/Nicodaube/balancing_robot/wiki/Material-requirements)
-* :pushpin: [Robot Assembly](https://github.com/Nicodaube/balancing_robot/wiki/Material-requirements)
+* :pushpin: [Electrical setup](https://github.com/Nicodaube/Grisp_robot/wiki/Electronic-robot-construction)
+* :pushpin: [Robot Assembly](https://github.com/Nicodaube/balancing_robot/wiki/Robot-Construction)
 
 ## Softwares Installations
 * :pushpin: [Basic Requirements](https://github.com/Nicodaube/balancing_robot/wiki/Basic-Requirements)

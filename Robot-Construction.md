@@ -3,6 +3,7 @@
 ## Step 1 : Attach the wheels
 
 Place the the two motors on the wooden board. Watch for the motors orientation. 
+
 :bell: Advice : Put the wheels later, so the robot can stay upright during construction.
 
 ## Step 2 : Add the lifting mechanism

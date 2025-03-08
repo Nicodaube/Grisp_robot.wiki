@@ -18,7 +18,7 @@ First, take the two buck converters and plug them to an electrical source (12V, 
 
 You will need to invert two cables on the motors cables. Invert the blue and the green ones. 
 
-:bell: Advice : It can of course be done on either side of the cable, but can be easier to do on the black connector. Using a small flat screwdriver, gently pull up the small plastic latch. While doing that, pull the cable out. You can then reinsert it easily. When you hear the second click, you're done.
+:bell: Advice : It can of course be done on either end of the cable, but can be easier to do on the black connector. Using a small flat screwdriver, gently pull up the small plastic latch. While doing that, pull the cable out. You can then reinsert it easily. When you hear the second click, you're done.
 
 <img src="https://github.com/Nicodaube/Grisp_robot/blob/main/Wiki_images/img/motor_cables.png" alt="PCB" width="300"/>
 

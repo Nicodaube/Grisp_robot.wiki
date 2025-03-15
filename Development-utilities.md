@@ -39,3 +39,17 @@ Connect to the GRiSP :
 ```bash
 picocom /dev/ttyGRISP --baud 115200 --echo
 ```
+
+## Port error
+
+If, when working on the udp server in python, you get an error that the port is already in use, do the following :
+
+Find the process : 
+```bash
+sudo lsof -i :5000
+```
+
+kill the process
+```bash
+sudo kill -9 ${PID}
+```

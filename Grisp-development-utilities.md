@@ -1,0 +1,41 @@
+## Formatting SD card for GRiSP
+
+Finding the location of the SD card :
+```bash
+lsblk
+```
+
+Unmounting the card : 
+```bash
+sudo umount /dev/${SD_LOCATION}
+```
+
+Formatting the card : 
+```bash
+sudo mkfs.vfat -n GRISP /dev/${SD_LOCATION}
+```
+
+## Connecting in Serial to the GRISP board
+
+Adding new rule to add `/dev/ttyGRISP`
+```bash
+sudo cat << EOF | sudo tee /etc/udev/rules.d/grisp.rules
+SUBSYSTEM=="tty", ATTRS{idVendor}=="0403", ATTRS{idProduct}=="6010", ENV{ID_USB_INTERFACE_NUM}=="00", MODE="777", SYMLINK+="ttyGRISP_DBG"
+SUBSYSTEM=="tty", ATTRS{idVendor}=="0403", ATTRS{idProduct}=="6010", ENV{ID_USB_INTERFACE_NUM}=="01", MODE="777", SYMLINK+="ttyGRISP"
+EOF
+```
+
+Restart to get the new rule : 
+```bash
+sudo udevadm control --reload-rules && sudo service udev restart && sudo udevadm trigger
+```
+
+Install picocom : 
+```bash
+sudo apt-get install picocom
+```
+
+Connect to the GRiSP : 
+```bash
+picocom /dev/ttyGRISP --baud 115200 --echo
+```

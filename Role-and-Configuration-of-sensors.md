@@ -20,4 +20,12 @@ The easiest way to get the system working quickly is to use a mobile WiFi hotspo
 
 To enter your WiFi SSID and password, modify the file at `/GRiSP_robot/sensor/grisp/default/common/deploy/files/wpa_supplicant.conf`. Modify the `SSID` field and the `psk` field. You're all set ! :+1: 
 
-<img src="https://github.com/Nicodaube/Grisp_robot/blob/main/Wiki_images/img/network_config.png" alt="max_compat" width="400"/>
+<img src="https://github.com/Nicodaube/Grisp_robot/blob/main/Wiki_images/img/network_config.png" alt="network config" width="400"/>
+
+## Sensor startup
+
+During the sensor startup, it will try to pair with the WiFi connection and send its IP address and ID to the controller software. The ID of the GRiSP board is here defined as the binary number formed by the board jumpers. On the following image, the ID of the GRiSP is 2 (01000).
+
+<img src="https://github.com/Nicodaube/Grisp_robot/blob/main/Wiki_images/img/jumpers.jpg" alt="jumpers" width="400"/>
+
+As the address negotiation can take a bit of time, especially if there are several sensors trying to connect at once, the GRiSP has a 15 seconds timer to connect to the WiFi. During that period, both GRiSP's LEDs will flash yellow. If it manages to connect to the WiFi, the LEDs will turn green, if it failed, they will flash red. In that case, try to reboot the GRiSP or check your network configuration.

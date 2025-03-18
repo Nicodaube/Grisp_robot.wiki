@@ -13,3 +13,7 @@
 ## Controller
 * :pushpin: [Installing environment](https://github.com/Nicodaube/Grisp_robot/wiki/Computer-controller-requirements)
 * :pushpin: [Robot Controller tutorial](https://github.com/Nicodaube/Grisp_robot/wiki/Controller-Tutorial)
+
+## Sensors
+
+* :pushpin: [Role and configuration of Sensors](https://github.com/Nicodaube/Grisp_robot/wiki/Sensors)

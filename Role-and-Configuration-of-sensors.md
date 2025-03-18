@@ -20,4 +20,4 @@ The easiest way to get the system working quickly is to use a mobile WiFi hotspo
 
 To enter your WiFi SSID and password, modify the file at `/GRiSP_robot/sensor/grisp/default/common/deploy/files/wpa_supplicant.conf`. Modify the `SSID` field and the `psk` field. You're all set ! :+1: 
 
-<img src="https://github.com/Nicodaube/Grisp_robot/blob/main/Wiki_images/img/nettwork_config.png" alt="max_compat" width="200"/>
+<img src="https://github.com/Nicodaube/Grisp_robot/blob/main/Wiki_images/img/network_config.png" alt="max_compat" width="200"/>

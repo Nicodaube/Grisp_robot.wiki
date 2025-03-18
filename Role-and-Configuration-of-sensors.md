@@ -13,7 +13,7 @@ The easiest way to get the system working quickly is to use a mobile WiFi hotspo
 * On **Android**, the system should be working fine from the get go
 * :exclamation: On **Apple Iphone**, you need to enable _Maximize Compatibility_ in the options.
 <center>
-    <img src="https://github.com/Nicodaube/Grisp_robot/blob/main/Wiki_images/GIFS/max_compat.gif" alt="max_compat" width="200"/>
+    <img src="https://github.com/Nicodaube/Grisp_robot/blob/main/Wiki_images/GIFS/max_compat.gif" alt="max_compat" width="400"/>
 </center>
 
 ### Configuring the right WiFI provider

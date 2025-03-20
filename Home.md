@@ -1,6 +1,9 @@
 # Index
 
+<img src="https://github.com/Nicodaube/Grisp_robot/blob/main/Wiki_images/img/Robot.jpg" alt="jumpers" width="300"/>
+
 ## Robot Construction
+
 * :pushpin: [Material Requirements](https://github.com/Nicodaube/balancing_robot/wiki/Material-requirements)
 * :pushpin: [Electrical setup](https://github.com/Nicodaube/Grisp_robot/wiki/Electronic-robot-construction)
 * :pushpin: [Robot Assembly](https://github.com/Nicodaube/balancing_robot/wiki/Robot-Construction)

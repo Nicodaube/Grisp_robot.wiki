@@ -28,4 +28,7 @@ During the sensor startup, it will try to pair with the WiFi connection and send
 
 <img src="https://github.com/Nicodaube/Grisp_robot/blob/main/Wiki_images/img/jumpers.jpg" alt="jumpers" width="400"/>
 
-As the address negotiation can take a bit of time, especially if there are several sensors trying to connect at once, the GRiSP has a 15 seconds timer to connect to the WiFi. During that period, both GRiSP's LEDs will flash yellow. If it manages to connect to the WiFi, the LEDs will turn green, if it failed, they will flash red. In that case, try to reboot the GRiSP or check your network configuration.
+As the address negotiation can take a bit of time, especially if there are several sensors trying to connect at once, the GRiSP has a 15 seconds timer to connect to the WiFi. During that period, the following color rules apply : 
+* :yellow_circle: GRiSP LEDs flash yellow : The sensor is configuring, it tries to connect to the set WiFi.
+* :green_circle: GRiSP LEDs turn green : The GRiSP succesfully connected to WiFI.
+* :red_circle: GRiSP LEDs flash red : Error in the pairing process. In that case, try to reboot the GRiSP or check your network configuration.

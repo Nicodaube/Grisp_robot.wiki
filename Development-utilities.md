@@ -53,3 +53,18 @@ kill the process
 ```bash
 sudo kill -9 ${PID}
 ```
+
+## Resetting the dependency repositories
+
+GRiSP caches the version of the repositories it has to fetch as dependencies. If you have to make changes to dependencies (e.g Hera), you need to clean that cache.
+
+```bash
+rm -rf _build
+rebar3 upgrade hera
+rebar3 get-deps
+rebar3 compile
+rm -rf ~/.cache/rebar3/plugins/hera
+rm -rf ~/.cache/rebar3/git/repos/hera
+rebar3 get-deps
+``
+

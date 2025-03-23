@@ -60,11 +60,10 @@ GRiSP caches the version of the repositories it has to fetch as dependencies. If
 
 ```bash
 rm -rf _build
-rebar3 upgrade hera
-rebar3 get-deps
-rebar3 compile
 rm -rf ~/.cache/rebar3/plugins/hera
 rm -rf ~/.cache/rebar3/git/repos/hera
+rebar3 upgrade hera
+rebar3 compile
 rebar3 get-deps
 ```
 

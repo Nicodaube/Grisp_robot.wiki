@@ -66,5 +66,5 @@ rebar3 compile
 rm -rf ~/.cache/rebar3/plugins/hera
 rm -rf ~/.cache/rebar3/git/repos/hera
 rebar3 get-deps
-``
+```
 

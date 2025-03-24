@@ -122,11 +122,10 @@ Then add it to your path:
 nano ~/.bashrc
 ```
 
-And add at the end :
+And add at the end the line given by rebar3 when using local install. Don't forget to update the path with
 
 ```bash
-#REBAR
-export PATH="export PATH=/home/${username}/.cache/rebar3/bin:$PATH"
+source ~/.bashrc
 ```
 
 Then update rebar3 using :

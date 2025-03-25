@@ -26,4 +26,15 @@ Making the robot cross between two rooms and check the passage of responsability
 
 :interrobang: How could we separate two rooms even if we have a door. To test the isolated room, we would like to try to get the it done through distance.
 
-### Test 2.3 : 
+### Test 2.3 : Robot on the edge of responsability
+
+Test what happens when the robot is just between the two rooms.
+
+### Test 3.1 : Test the increasing of complexity
+
+Test what happens when we pass from two to three rooms.
+
+### Test 3.? : Test different room setups
+
+Test the rooms in L shape or in line.
+

@@ -26,11 +26,12 @@ Making the robot cross between two rooms and check the passage of responsability
 
 ## Test 2.2 : Two isolated rooms
 
-:interrobang: How could we separate two rooms even if we have a door. To test the isolated room, we would like to try to get the it done through distance.
+:interrobang: How could we separate two rooms even if we have a door. To test the isolated room, we would like to try to get the it done through distance. Two différents networks for the différents rooms 
 
 ## Test 2.3 : Robot on the edge of responsability
 
 Test what happens when the robot is just between the two rooms.
+The robot should be connected to both networks 
 
 # Part 3 : Three rooms setup
 ## Test 3.1 : Test the complexity growth

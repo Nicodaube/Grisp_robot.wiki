@@ -22,3 +22,14 @@ Then, you can add some more by clicking on the plus signs on each edge of the ro
 
 <img src="https://github.com/Nicodaube/Grisp_robot/blob/main/Wiki_images/GIFS/add_sens.gif" alt="Adding sens" width="600"/>
 
+## Setting predefined trajectories
+
+It may be useful to create predefined trajectories for the robot for testing. The controller thus contains a simple way of creating such trajectories. Create a .txt file in the `/Laptop_controller/trajectories`. The syntax is as follows : 
+* *stand* : The robot tries to stand up or to lay down
+* *front* : makes the robot move forward
+* *back* : makes the robot go backward
+* *left* : makes the robot turn left
+* *right* : makes the robot turn right
+
+In addition to the action, you must set a duration to the action by adding " : " + a value to your line. As example `front : 5.2` makes the robot go forward for 5.2 seconds.
+

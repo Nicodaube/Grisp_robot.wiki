@@ -9,6 +9,8 @@ On the top in the middle of the screen, you will see a green dot. This green dot
 * **k** : Pass directly to the Kalman filter.
 * **c** : Pass directly to the complementary filter.
 
+<img src="https://github.com/Nicodaube/Grisp_robot/blob/main/Wiki_images/GIFS/move_ctrl.gif" alt="Adding Room" width="400"/>
+
 ## Adding new rooms :robot: 
 
 The controller allows to create a system of rooms. To create a room, simply click on the plus sign on screen. Fill the form in the pop-up and click on create to create your first room.

@@ -9,7 +9,7 @@ On the top in the middle of the screen, you will see a green dot. This green dot
 * **k** : Pass directly to the Kalman filter.
 * **c** : Pass directly to the complementary filter.
 
-<img src="https://github.com/Nicodaube/Grisp_robot/blob/main/Wiki_images/GIFS/move_ctrl.gif" alt="Control" width="600"/>
+<img src="https://github.com/Nicodaube/Grisp_robot/blob/main/Wiki_images/GIFS/move_ctrl.gif" alt="Control" width="400"/>
 
 ## Adding new rooms :robot: 
 

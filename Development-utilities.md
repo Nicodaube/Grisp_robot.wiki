@@ -58,12 +58,3 @@ sudo kill -9 ${PID}
 
 GRiSP caches the version of the repositories it has to fetch as dependencies. If you have to make changes to dependencies (e.g Hera), you need to clean that cache.
 
-```bash
-rm -rf _build
-rm -rf ~/.cache/rebar3/plugins/hera
-rm -rf ~/.cache/rebar3/git/repos/hera
-rebar3 upgrade hera
-rebar3 compile
-rebar3 get-deps
-```
-

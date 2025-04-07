@@ -19,6 +19,8 @@ Once completely setup, you can press start. This will broadcast all sensors posi
 
 :exclamation: Both the python server and the sensors use a UDP typed communication, which means that **communication is unreliable** :exclamation: 
 
+When a sonar receives its own position, it will be able to start working (based on the data it computes, and the ones it gets). At this point, both LEDS will turn :green_circle: green.
+
 
 
 

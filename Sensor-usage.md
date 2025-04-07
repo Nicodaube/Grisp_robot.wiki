@@ -15,6 +15,10 @@ Once your sensor(s) is/are connected, you will need to place them in a room in t
 
 :exclamation: all nonplaced sensors will be ignored :exclamation: 
 
+Once completely setup, you can press start. This will broadcast all sensors positions to all the sensors and will broadcast all sensors IP and Port (allowing for a gossip network to form).
+
+:exclamation: Both the python server and the sensors use a UDP typed communication, which means that **communication is unreliable** :exclamation: 
+
 
 
 

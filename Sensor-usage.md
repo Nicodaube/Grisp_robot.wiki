@@ -11,7 +11,10 @@ During startup, Hera will try to pair with the network you have configured. It t
 
 # Measurement Startup
 
-Once your sensor(s) is/are connected, you will need to place them in a room in the controller's UI
+Once your sensor(s) is/are connected, you will need to place them in a room in the controller's UI. This information will be used by the controller to compute it's real position in the total building's "grid". If you need information on how to set up sensors in a room, see the [controller tutorial](https://github.com/Nicodaube/Grisp_robot/wiki/Controller-Tutorial)
+
+:exclamation: all nonplaced sensors will be ignored :exclamation: 
+
 
 
 

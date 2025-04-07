@@ -22,13 +22,8 @@ To enter your WiFi SSID and password, modify the file at `/GRiSP_robot/sensor/gr
 
 <img src="https://github.com/Nicodaube/Grisp_robot/blob/main/Wiki_images/img/network_config.png" alt="network config" width="400"/>
 
-## Sensor startup
+## Changing Sensor ID
 
-During the sensor startup, it will try to pair with the WiFi connection and send its IP address and ID to the controller software. The ID of the GRiSP board is here defined as the binary number formed by the board jumpers. On the following image, the ID of the GRiSP is 2 (01000).
+The ID of the GRiSP board defined as the binary number formed by the board jumpers. On the following image, the ID of the GRiSP is 2 (01000). The maximum number of sensor is thus be 32 (if considering 0)
 
 <img src="https://github.com/Nicodaube/Grisp_robot/blob/main/Wiki_images/img/jumpers.jpg" alt="jumpers" width="400"/>
-
-As the address negotiation can take a bit of time, especially if there are several sensors trying to connect at once, the GRiSP has a 15 seconds timer to connect to the WiFi. During that period, the following color rules apply : 
-* :yellow_circle: GRiSP LEDs flash yellow : The sensor is configuring, it tries to connect to the set WiFi.
-* :green_circle: GRiSP LEDs turn green : The GRiSP succesfully connected to WiFI.
-* :red_circle: GRiSP LEDs flash red : Error in the pairing process. In that case, try to reboot the GRiSP or check your network configuration.

@@ -19,6 +19,10 @@ Making the robot turn on itself to check if the orientation of the robot is well
 
 Making the robot turn in circle inside the room to see the limitation of the sonar sensors.
 
+## Test 1.5 : More sensors
+
+Adding a new sensor and see if the localisation is better than with 2
+
 # Part 2 : Two rooms setup
 ## Test 2.1 : Handover of responsability
 

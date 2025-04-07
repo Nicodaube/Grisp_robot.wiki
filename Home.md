@@ -20,3 +20,4 @@
 ## Sensors
 
 * :pushpin: [Role and configuration of Sensors](https://github.com/Nicodaube/Grisp_robot/wiki/Role-and-Configuration-of-sensors)
+* :pushpin: [Sensor Usage](https://github.com/Nicodaube/Grisp_robot/wiki/Sensor-usage)

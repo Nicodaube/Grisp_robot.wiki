@@ -35,7 +35,15 @@ To compute the robot position, a series of absolute data are used :
 
 * **The angle between the sensor and the robot** : Knowing the distance between each sensors (through position) and between the sensors and the robot (sonar), we can use the [Law of cosines](https://www.bibmath.net/dico/index.php?action=affiche&quoi=./a/alkashi.html) to get the actual angle between each sensor and the robot.
 
+<img src="https://github.com/Nicodaube/Grisp_robot/blob/main/Wiki_images/img/CosineLaw2.png" alt="Pmod_sonar" width="300"/>
 
+$$
+\begin{align}
+d_{R2}^2 &= d_{R1}^2 + d_{12}^2 - 2 \cdot d_{R1} \cdot d_{12} \cdot \cos(\alpha) \\
+2 \cdot d_{R1} \cdot d_{12} \cdot \cos(\alpha) &= d_{R1}^2 + d_{12}^2 - d_{R2}^2 \\
+\alpha &= \arccos\left( \frac{d_{R1}^2 + d_{12}^2 - d_{R2}^2}{2 \cdot d_{R1} \cdot d_{12}} \right)
+\end{align}
+$$
 
 
 

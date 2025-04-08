@@ -21,6 +21,22 @@ Once completely setup, you can press start. This will broadcast all sensors posi
 
 When a sonar receives its own position, it will be able to start working (based on the data it computes, and the ones it gets). At this point, both LEDS will turn :green_circle: green.
 
+# Data used to determine the robot position
+
+## Absolute data
+
+To compute the robot position, a series of absolute data are used : 
+
+* **The sensors position** : Computed at configuration time by the Controller, it allows the whole system to be based on the same referential (grid). Each sensor knows its own position on this grid and the position of all other sensors.
+
+* **The data gathered by the different sonars** : Each sensor is equipped with a [Pmod MaxSonar] (https://cdn.shopify.com/s/files/1/0550/8091/0899/files/I2CXL-MAXSONAR-EZ_DATASHEET-PD11848.pdf?v=1699290657) that gives measurements in inches between 6 and 255 inches (25.24 and 650 cm). We decided to make the conversion to cm directly (*2.54) so us developers could make sense of the data computed by the sonar. This data is propagated through the network as a gossip (each receiver transmits the data to all its known devices).
+
+<img src="https://github.com/Nicodaube/Grisp_robot/blob/main/Wiki_images/img/Pmod_sonar.png" alt="Pmod_sonar" width="300"/>
+
+* **The angle between the sensor and the robot** : Knowing the distance between each sensors (through position) and between the sensors and the robot (sonar), we can use the [Law of cosines](https://www.bibmath.net/dico/index.php?action=affiche&quoi=./a/alkashi.html) to get the actual angle between each sensor and the robot.
+
+
+
 
 
 

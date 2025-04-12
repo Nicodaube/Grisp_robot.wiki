@@ -61,5 +61,17 @@ GRiSP caches the version of the repositories it has to fetch as dependencies. If
 rebar3 upgrade ${LIB_NAME}
 ``` 
 
+## Updating code
 
+When developing a GRiSP app, you may find it tedious of always having to use `rebar3 grisp deploy` everytime you change one line in your code. To prevent this, you can use a script such as the one we created in `sensor`. Here is the script : 
+```bash
+#!/bin/bash
+rebar3 compile
+sudo rm -rf /media/${USERNAME}/GRISP/${APPNAME}/lib/${APPNAME}-0.1.0/src/*
+
+cp ./_build/default/lib/sensor/src/* /media/${USERNAME}/GRISP/${APPNAME}/lib/${APPNAME}-0.1.0/src/
+cp ./_build/default/lib/sensor/ebin/* /media/${USERNAME}/GRISP/${APPNAME}/lib/${APPNAME}-0.1.0/ebin
+```
+
+Using this script allows you to update only your app code, without having to recreate all the librairies inside the SD card.
 

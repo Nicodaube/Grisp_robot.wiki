@@ -4,10 +4,12 @@ To get to this step you will **need** to have a copy of the [Laptop Controller](
 
 :exclamation: For this project, I used my Iphone as personal hotspot, giving IP addresses of type **172.x.x.x**, if you use a different configuration, thing may change. :exclamation: 
 
-During startup, Hera will try to pair with the network you have configured. It takes up a bit of time to be done, especially if there are several sensors trying to connect at once, the Sensor's GRiSP has a 20 seconds timer to connect to the WiFi. During that period, the following color rules apply : 
+During startup, Hera will try to pair with the network you have configured. It takes up a bit of time to be done, especially if there are several sensors trying to connect at once, the Sensor's GRiSP has a 18 seconds timer to connect to the WiFi. During that period, the following color rules apply : 
 * :yellow_circle: GRiSP LEDs flash yellow : The sensor is configuring, it tries to connect to the set WiFi.
 * :red_circle: GRiSP LEDs flash red : Error in the pairing process. In that case, try to reboot the GRiSP or check your network configuration.
-* :green_circle: GRiSP LEDs flash green : The GRiSP successfully connected to WiFI.
+* :green_circle: GRiSP LEDs flash green : The GRiSP successfully connected to WiFI. It now waits for the controller to start the system.
+
+Once a sensor managed to connect to the network, it will automatically send a _Hello_ message to the python server. It will reply with a _Ack_ message. If the message is somehow lost and no acknowledgment arrives at the sensor, a new _hello_ will be sent every 5 seconds.
 
 # Measurement Startup
 
@@ -30,6 +32,8 @@ To compute the robot position, a series of absolute data are used :
 * **The sensors position** : Computed at configuration time by the Controller, it allows the whole system to be based on the same referential (grid). Each sensor knows its own position on this grid and the position of all other sensors.
 
 * **The data gathered by the different sonars** : Each sensor is equipped with a [Pmod MaxSonar] (https://cdn.shopify.com/s/files/1/0550/8091/0899/files/I2CXL-MAXSONAR-EZ_DATASHEET-PD11848.pdf?v=1699290657) that gives measurements in inches between 6 and 255 inches (25.24 and 650 cm). We decided to make the conversion to cm directly (*2.54) so us developers could make sense of the data computed by the sonar. This data is propagated through the network as a gossip (each receiver transmits the data to all its known devices).
+
+Since multiple sonars working in the same environment at the same time can create interferences, the measurement is as follows. The sensor first tries to find an other sensor in its room. If there is one, it will send a _measure_ message to that sensor, preventing it to make a measurement at the same time. When receiving a _measure_ message, a sensor waits a random amount of time before trying to make a new measure. If there is no sensor in its room, it just makes the measurement.
 
 <img src="https://github.com/Nicodaube/Grisp_robot/blob/main/Wiki_images/img/Pmod_sonar.png" alt="Pmod_sonar" width="300"/>
 

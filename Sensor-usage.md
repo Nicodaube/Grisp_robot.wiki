@@ -33,7 +33,7 @@ To compute the robot position, a series of absolute data are used :
 
 * **The data gathered by the different sonars** : Each sensor is equipped with a [Pmod MaxSonar] (https://cdn.shopify.com/s/files/1/0550/8091/0899/files/I2CXL-MAXSONAR-EZ_DATASHEET-PD11848.pdf?v=1699290657) that gives measurements in inches between 6 and 255 inches (25.24 and 650 cm). We decided to make the conversion to cm directly (*2.54) so us developers could make sense of the data computed by the sonar. This data is propagated through the network as a gossip (each receiver transmits the data to all its known devices).
 
-Since multiple sonars working in the same environment at the same time can create interferences, the measurement is as follows. The sensor first tries to find an other sensor in its room. If there is one, it will send a _measure_ message to that sensor, preventing it to make a measurement at the same time. When receiving a _measure_ message, a sensor waits a random amount of time before trying to make a new measure. If there is no sensor in its room, it just makes the measurement.
+Since multiple sonars working in the same environment at the same time can create interference, the measurement follows a specific protocol. The sensor first tries to find an other sensor in its room. If there is one, it will send a _measure_ message to that sensor, preventing it to make a measurement at the same time. When receiving a _measure_ message, a sensor waits a random amount of time before trying to make a new measure. If there is no sensor in its room, it just makes the measurement.
 
 <img src="https://github.com/Nicodaube/Grisp_robot/blob/main/Wiki_images/img/Pmod_sonar.png" alt="Pmod_sonar" width="300"/>
 

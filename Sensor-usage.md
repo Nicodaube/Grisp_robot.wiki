@@ -9,7 +9,7 @@ During startup, Hera will try to pair with the network you have configured. It t
 * :red_circle: GRiSP LEDs flash red : Error in the pairing process. In that case, try to reboot the GRiSP or check your network configuration.
 * :green_circle: GRiSP LEDs flash green : The GRiSP successfully connected to WiFI. It now waits for the controller to start the system.
 
-Once a sensor managed to connect to the network, it will automatically send a _Hello_ message to the python server. It will reply with a _Ack_ message. If the message is somehow lost and no acknowledgment arrives at the sensor, a new _hello_ will be sent every 5 seconds.
+Once a sensor managed to connect to the network, it will automatically send a _Hello_ message to the python server. The server will reply with a _Ack_ message. If the message is somehow lost and no acknowledgment arrives at the sensor, a new _hello_ will be sent every 5 seconds.
 
 # Measurement Startup
 
@@ -21,7 +21,7 @@ Once completely setup, you can press start. This will broadcast all sensors posi
 
 :exclamation: Both the python server and the sensors use a UDP typed communication, which means that **communication is unreliable** :exclamation: 
 
-When a sonar receives its own position, it will be able to start working (based on the data it computes, and the ones it gets). At this point, both LEDS will turn :green_circle: green.
+When a sonar receives all the other sonar positions, it will be able to start working (based on the data it computes, and the ones it gets). At this point, both LEDS will turn :green_circle: green.
 
 # Data used to determine the robot position
 

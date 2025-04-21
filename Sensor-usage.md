@@ -7,7 +7,8 @@ To get to this step you will **need** to have a copy of the [Laptop Controller](
 During startup, Hera will try to pair with the network you have configured. It takes up a bit of time to be done, especially if there are several sensors trying to connect at once, the Sensor's GRiSP has a 18 seconds timer to connect to the WiFi. During that period, the following color rules apply : 
 * :yellow_circle: GRiSP LEDs flash yellow : The sensor is configuring, it tries to connect to the set WiFi.
 * :red_circle: GRiSP LEDs flash red : Error in the pairing process. In that case, try to reboot the GRiSP or check your network configuration.
-* :green_circle: GRiSP LEDs flash green : The GRiSP successfully connected to WiFI. It now waits for the controller to start the system.
+* :white_circle: GRiSP LEDs flash white : The GRiSP successfully connected to WiFI. It now waits for a ping from the controller.
+* :green_circle: GRiSP LEDs flash green : The GRiSP successfully paired to the controller. It now waits for the controller to start the system.
 
 Once a sensor managed to connect to the network, it will automatically send a _Hello_ message to the python server. The server will reply with a _Ack_ message. If the message is somehow lost and no acknowledgment arrives at the sensor, a new _hello_ will be sent every 5 seconds.
 

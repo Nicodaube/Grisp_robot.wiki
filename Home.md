@@ -1,6 +1,6 @@
-# Index
+<img src="https://github.com/Nicodaube/Grisp_robot/blob/main/Wiki_images/img/banderole.png" alt="jumpers" width="1200"/>
 
-<img src="https://github.com/Nicodaube/Grisp_robot/blob/main/Wiki_images/img/Robot.jpg" alt="jumpers" width="300"/>
+# Index
 
 ## Robot Construction
 

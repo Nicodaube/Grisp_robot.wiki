@@ -1,5 +1,7 @@
 :bell: Advice : Make sure you completed the electronics part of this wiki before going through this part.
 
+<img src="https://github.com/Nicodaube/Grisp_robot/blob/main/Wiki_images/img/Robot.jpg" alt="jumpers" width="300"/>
+
 ## Step 1 : Attach the wheels
 
 Place the the two motors on the wooden board. Watch for the motors orientation. 

@@ -41,6 +41,9 @@ The EKF update step is performed as follows :
 > ![Equation](https://latex.codecogs.com/svg.image?\hat{x}_{k&plus;1}=\hat{x}_{k&plus;1}^-&plus;K\left(z_k-h_k(\hat{x}_{k&plus;1}^-)\right))    
 > ![Equation](https://latex.codecogs.com/svg.image?P_k=\left(I-K&space;J_{h_k}\right)P_{k&plus;1}^-)  
 
+## Setup the matrix
+
+The Kalman matrices will be made up of the sonar and navigation sections. These two parts will be combined in the same matrix to maintain consistency and speed in our calculations. (Je dois continuer mais faut j'avance d'abord dans le code pour que cela soit bien cohérent.)
 
 
 

@@ -17,10 +17,12 @@ Throught this iterative process, the kalman filter continuously refines its esti
 
 For our application, we need to calculate the robot's position as accurately as possible so that we can track it. To do this, we use the data captured by the robot itself and by the sonars in the room.
 
-The prediction step estimates the state of system ![Equation](https://latex.codecogs.com/svg.image?\hat{x}^{-}_{k&plus;1}) on the basis of the previous estimate ![Equation](https://latex.codecogs.com/svg.image?\hat{x}_{k}) and its physical model ![Equation](https://latex.codecogs.com/svg.image?F_k). It also produces the covariance matrix of the estimate ![Equation](https://latex.codecogs.com/svg.image?P^{-}_{k&plus;1}) from the covariance of the process ![Equation](https://latex.codecogs.com/svg.image?Q_k) and the covariance matrix of the a posteriori estimate ![Equation](https://latex.codecogs.com/svg.image?P_k).
+The prediction step estimates the state of system ![Equation](https://latex.codecogs.com/svg.image?\hat{x}^{-}_{k&plus;1}) on the basis of the previous estimate ![Equation](https://latex.codecogs.com/svg.image?\hat{x}_{k}) and its physical model ![Equation](https://latex.codecogs.com/svg.image?F_k). It also produces the covariance matrix of the estimate ![Equation](https://latex.codecogs.com/svg.image?P^{-}_{k&plus;1}) from the covariance of the process ![Equation](https://latex.codecogs.com/svg.image?Q_k) and the covariance matrix of the a posteriori estimate !
 
-> ![Equation](https://latex.codecogs.com/svg.image?\hat{x}^{-}_{k&plus;1}=F_k\hat{x}_k)  
-> ![Equation](https://latex.codecogs.com/svg.image?P^{-}_{k&plus;1}=F_k&space;P_k&space;F^{T}_{k}&plus;Q_k)  
+$$P_k$$
+$$\hat{x}^{-}_{k&plus;1}=F_k\hat{x}_k$$
+
+$$P^{-}_{k&plus;1}=F_k&space;P_k&space;F^{T}_{k}&plus;Q_k$$
 
 The update is used to correct the estimated state of ![Equation](https://latex.codecogs.com/svg.image?\hat{x}^{-}_{k&plus;1}) with observation ![Equation](https://latex.codecogs.com/svg.image?z_k) from the senro measurements. There are a linear relation ![Equation](https://latex.codecogs.com/svg.image?H_k),observation model, so the two can be compared. Using covariance ,![Equation](https://latex.codecogs.com/svg.image?P^{-}_{k+1}) ,and observation covariance, ![Equation](https://latex.codecogs.com/svg.image?R_k). We can calculate the gain, the updated state and the state covariance.  
 > ![Equation](https://latex.codecogs.com/svg.image?K=P_{k&plus;1}^-H_k^T\left(H_k&space;P_{k&plus;1}^-H_k^T&plus;R_k\right)^{-1})  
@@ -37,9 +39,9 @@ The EKF prediciton step is defined by :
 
 The EKF update step is performed as follows : 
 
-> ![Equation](https://latex.codecogs.com/svg.image?K=P_{k&plus;1}^-J_{h_k}^T\left(J_{h_k}P_{k&plus;1}^-J_{h_k}^T&plus;R_k\right)^{-1})  
-> ![Equation](https://latex.codecogs.com/svg.image?\hat{x}_{k&plus;1}=\hat{x}_{k&plus;1}^-&plus;K\left(z_k-h_k(\hat{x}_{k&plus;1}^-)\right))    
-> ![Equation](https://latex.codecogs.com/svg.image?P_k=\left(I-K&space;J_{h_k}\right)P_{k&plus;1}^-)  
+$$K=P_{k&plus;1}^-J_{h_k}^T\left(J_{h_k}P_{k&plus;1}^-J_{h_k}^T&plus;R_k\right)^{-1}$$
+$$\hat{x}_{k&plus;1}=\hat{x}_{k&plus;1}^-&plus;K\left(z_k-h_k(\hat{x}_{k&plus;1}^-)\right)$$
+$$P_k=\left(I-K&space;J_{h_k}\right)P_{k&plus;1}^-$$
 
 ## Setup the matrix
 

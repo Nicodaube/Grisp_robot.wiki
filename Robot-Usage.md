@@ -19,12 +19,15 @@ The robot is organised into multiple Erlang subprocesses.
 
 The stability loop is defined in _main_loop.erl_ 
 Its goals are :
-* The goal of this loop is to get data from the gyroscope.
-* Get the command sent to the robot through the LilyGO and the I2c bus.
+* Get the data from the gyroscope.
+* Get the command sent by the controller to the robot through the LilyGO and the I2c bus.
 * Derive its angle through the Kalman Filter.
 * Send commands to the three motors based on the angle and the commands received from the user.
 
 The _balancing_robot.erl_ module defines the entry point of the robot logic and the interface of the robot to the other processes. 
-* First it configures the general configuration (Add the p_mod nav, setting the default color for the LEDs, subscribing to hera)
+* First it configures the general configuration (Add the p_mod nav, setting the default color for the LEDs, subscribing to the hera network)
 * Then it spawns the main loop, allowing to use the robot even if not connected.
 * Then, it launches the connection to the controller.
+* Once connected, the balancing_robot process becomes the main interface between the controller and the robot. Upon receiving commands, it will transfer them to the robot.
+
+When the _balancing_robot_ process receives a start message from the server, it will spawn the _kalman_measure.erl_ process. The role of this process, using the [hera_measure](https://github.com/Nicodaube/hera/blob/main/src/hera_measure.erl) behaviour, is to periodically compute its position in the grid formed by the assembly of rooms. The data needed for this position computation are those computed by the robot itself and the ones received by all the sensors. See the [kalman](https://github.com/Nicodaube/Grisp_robot/wiki/Kalman-Filter) section of this wiki to learn more about its implementation.

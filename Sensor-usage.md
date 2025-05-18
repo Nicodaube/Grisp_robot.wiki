@@ -2,15 +2,15 @@
 
 To get to this step you will **need** to have a copy of the [Laptop Controller](https://github.com/Nicodaube/Grisp_robot/wiki/Computer-controller-requirements) running on the same network. As the Controller's IP is harcoded for now, you may have to change it in the _Laptop_Controller/Server.py_ file (see line 8). 
 
-:exclamation: For this project, I used my Iphone as personal hotspot, giving IP addresses of type **172.x.x.x**, if you use a different configuration, thing may change. :exclamation: 
+:exclamation: For this project, we used an Iphone as personal hotspot, giving IP addresses of type **172.x.x.x**, if you use a different configuration, you may have to modify some configuration files. :exclamation: 
 
-During startup, Hera will try to pair with the network you have configured. It takes up a bit of time to be done, especially if there are several sensors trying to connect at once, the Sensor's GRiSP has a 18 seconds timer to connect to the WiFi. During that period, the following color rules apply : 
+During startup, Hera will try to pair with the network you have configured. It takes up a bit of time to be done, especially if there are several sensors trying to connect at once. The sensors use the [subscription module of Hera](https://github.com/Nicodaube/hera) to get a notification of succesful connection.
 * :yellow_circle: GRiSP LEDs flash yellow : The sensor is configuring, it tries to connect to the set WiFi.
 * :red_circle: GRiSP LEDs flash red : Error in the pairing process. In that case, the sensor will retry to connect. If it stays that way, it may indicate a problem with your network (if using a mobile hotspot, try to relaunch it).
 * :white_circle: GRiSP LEDs flash white : The GRiSP successfully connected to WiFI. It now waits for a ping from the controller.
 * :green_circle: GRiSP LEDs flash green : The GRiSP successfully paired to the controller. It now waits for the controller to start the system.
 
-Once a sensor managed to connect to the network, it will automatically send a _Hello_ message to the python server. The server will reply with a _Ack_ message. If the message is somehow lost and no acknowledgment arrives at the sensor, a new _hello_ will be sent every 5 seconds.
+Once a sensor managed to connect to the network, it will automatically send a _Hello_ message to the python server. The server will reply with a _Ack_ message. If the message is somehow lost and no acknowledgment arrives at the sensor, a new _hello_ will be sent every 5 seconds. 
 
 # Measurement Startup
 
@@ -52,3 +52,25 @@ d_{R2}^2 &= d_{R1}^2 + d_{12}^2 - 2 \cdot d_{R1} \cdot d_{12} \cdot \cos(\alpha)
 \alpha &= \arccos\left( \frac{d_{R1}^2 + d_{12}^2 - d_{R2}^2}{2 \cdot d_{R1} \cdot d_{12}} \right)
 \end{align}
 $$
+
+# Summary
+
+Here you can find a final state machine explaining the general state change that a sensor goes through during all tests.
+
+Legend : 
+* **a**: WiFi connection completed.
+* **b**: WiFi connection timed out, new try.
+* **c**: WiFi connection completed.
+* **d**: No ping received from server.
+* **e**: Ping received, sending hello.
+* **f**: No Ack received.
+* **g**: Initial config finished.
+* **h**: Exit received from server.
+* **i**: Start and initial information received from server, The robot is in the sensors room, starting measures and position computation.
+* **j**: Start and initial information received from server, The robot is not in the sensor's room, starting measures and position computation.
+* **k**: Exit received from server.
+* **l**: The robot exits the sensor's room.
+* **m**: The robot enters the sensor's room.
+* **n**: Exit received from server.
+
+<img src="https://github.com/Nicodaube/Grisp_robot/blob/main/Wiki_images/img/Sensor_FSM.png" alt="jumpers" width="1200"/>

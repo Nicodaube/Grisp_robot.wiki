@@ -33,7 +33,7 @@ It may be useful to create predefined trajectories for the robot for testing. Th
 
 In addition to the action, you must set a duration to the action by adding " : " + a value to your line. As example `front : 5.2` makes the robot go forward for 5.2 seconds.
 
-To load the defined trajectory, run the code with `python3 RC_robot_UI.py $NAME_OF_THE_TRAJECTORY`
+To load the defined trajectory, run the code with `python3 Controller.py $NAME_OF_THE_TRAJECTORY`
 
 ## Saving a configuration
 

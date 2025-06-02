@@ -16,5 +16,5 @@ rebar3 grisp deploy
 
 Once you exported the softare once, it is possible to deploy only the current software without needing to wipe the complete SD card at each modification. Use the _deploy_software.sh_ script available in each folder to deploy only the current software. Note that it will use static versions of the dependencies. If there are changes with those, use the commands above.
 
-| [:arrow_backward: Previous Page](https://github.com/Nicodaube/balancing_robot/wiki/Basic-Requirements) | [:house:](https://github.com/Nicodaube/Grisp_robot/wiki/Home/_edit) | [:arrow_forward: Next Page](https://github.com/Nicodaube/balancing_robot/wiki/LilyGo-SetUp-and-code-Upload)
+| [:arrow_backward: Previous Page](https://github.com/Nicodaube/balancing_robot/wiki/Basic-Requirements) | [:house:](https://github.com/Nicodaube/Grisp_robot/wiki/Home) | [:arrow_forward: Next Page](https://github.com/Nicodaube/balancing_robot/wiki/LilyGo-SetUp-and-code-Upload)
 | --- | --- | ---

@@ -22,3 +22,6 @@ Place the 3 spacers on the three corners of the lower board.
 
 1. Take the two buck converters and screw them to their respective boards.
 2. Then, do the same with the LilyGO
+
+| [:arrow_backward: Previous Page](https://github.com/Nicodaube/Grisp_robot/wiki/Robot-Electrical-Configuration) | [:house:](https://github.com/Nicodaube/Grisp_robot/wiki/Home) | :heavy_equals_sign: 
+| --- | --- | ---

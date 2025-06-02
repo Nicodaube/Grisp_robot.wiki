@@ -1,3 +1,5 @@
+<img src="https://github.com/Nicodaube/Grisp_robot/blob/main/Wiki_images/img/Sensor.jpeg" alt="jumpers" width="400"/>
+
 ## Use
 
 The sensors are used to capture sonar data, send them to the other sensors and to the robot. They are used as IoT device to compute the position of the robot using hera's kalman filtering. To be performant, the sensors need to be used together (minimum two/room).
@@ -27,3 +29,8 @@ To enter your WiFi SSID and password, modify the file at `/GRiSP_robot/sensor/gr
 The ID of the GRiSP board defined as the binary number formed by the board jumpers. On the following image, the ID of the GRiSP is 2 (01000). The maximum number of sensor is thus be 32 (if considering 0)
 
 <img src="https://github.com/Nicodaube/Grisp_robot/blob/main/Wiki_images/img/jumpers.jpg" alt="jumpers" width="400"/>
+
+
+| :heavy_equals_sign:  | [:house:](https://github.com/Nicodaube/Grisp_robot/wiki/Home) | [:arrow_forward: Next Page](https://github.com/Nicodaube/Grisp_robot/wiki/Sensor-usage)
+| --- | --- | ---
+

@@ -1,5 +1,12 @@
 <img src="https://github.com/Nicodaube/Grisp_robot/blob/main/Wiki_images/img/banderole.png" alt="jumpers" width="1200"/>
 
+# Introduction
+
+:wave: _Hello to our GRiSP robot wiki !!_
+
+* :information_source: Click [here](https://github.com/grisp/grisp/wiki) to access the general GRiSP wiki.
+* :information_source: This work is under the [Apache 2.0](https://github.com/Nicodaube/Grisp_robot/blob/main/LICENSE), please refer to the license file.
+
 # Index
 
 ## Robot Construction

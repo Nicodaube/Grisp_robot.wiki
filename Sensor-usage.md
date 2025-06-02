@@ -75,5 +75,5 @@ Legend :
 
 <img src="https://github.com/Nicodaube/Grisp_robot/blob/main/Wiki_images/img/Sensor_FSM.png" alt="jumpers" width="1200"/>
 
-| [:arrow_backward: Previous Page](https://github.com/Nicodaube/Grisp_robot/wiki/Role-and-Configuration-of-sensors)  | [:house:](https://github.com/Nicodaube/Grisp_robot/wiki/Home) | :heavy_equals_sign: )
+| [:arrow_backward: Previous Page](https://github.com/Nicodaube/Grisp_robot/wiki/Role-and-Configuration-of-sensors)  | [:house:](https://github.com/Nicodaube/Grisp_robot/wiki/Home) | :heavy_equals_sign:
 | --- | --- | ---

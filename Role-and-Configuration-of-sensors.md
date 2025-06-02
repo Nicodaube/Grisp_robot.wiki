@@ -31,6 +31,6 @@ The ID of the GRiSP board defined as the binary number formed by the board jumpe
 <img src="https://github.com/Nicodaube/Grisp_robot/blob/main/Wiki_images/img/jumpers.jpg" alt="jumpers" width="400"/>
 
 
-| :heavy_equals_sign:  | [:house:](https://github.com/Nicodaube/Grisp_robot/wiki/Home) | [:arrow_forward: Next Page](https://github.com/Nicodaube/Grisp_robot/wiki/Sensor-usage)
+| [:arrow_backward: Previous Page](https://github.com/Nicodaube/Grisp_robot/wiki/Sensor-Construction)  | [:house:](https://github.com/Nicodaube/Grisp_robot/wiki/Home) | [:arrow_forward: Next Page](https://github.com/Nicodaube/Grisp_robot/wiki/Sensor-usage)
 | --- | --- | ---
 

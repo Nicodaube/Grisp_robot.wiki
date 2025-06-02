@@ -25,3 +25,6 @@ Here you will find all the links to buy the mechanical parts :
 * **1** [Pmod Nav](https://digilent.com/reference/pmod/pmodnav/start?srsltid=AfmBOorySWC_4m5Za0BrowpHZIm_TMKzmPd9wu8QdptlOoC9d9eNgrAF)
 * **1** [12V battery](https://www.masolise.com/fr/12v-lifepo4/35-b12003l.html)
 * **2** [Micro USB cables](https://www.amazon.com.be/CERRXIAN-C%C3%A2ble-micro-angle-gauche/dp/B071KWZBL3)
+
+| :heavy_equals_sign: | [:house:](https://github.com/Nicodaube/Grisp_robot/wiki/Home) | [:arrow_forward: Next Page](https://github.com/Nicodaube/Grisp_robot/wiki/Robot-Electrical-Configuration)
+| --- | --- | ---

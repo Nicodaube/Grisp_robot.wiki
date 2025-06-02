@@ -26,6 +26,9 @@
 
 ## Sensors
 
+* :pushpin: [Sensor Material requirements](https://github.com/Nicodaube/Grisp_robot/wiki/Sensor-Material-Requirements)
+* :pushpin: [Sensor Electrical Setup](https://github.com/Nicodaube/Grisp_robot/wiki/Sensor-Electrical-Setup)
+* :pushpin: [Sensor Construction](https://github.com/Nicodaube/Grisp_robot/wiki/Sensor-Construction)
 * :pushpin: [Role and configuration of Sensors](https://github.com/Nicodaube/Grisp_robot/wiki/Role-and-Configuration-of-sensors)
 * :pushpin: [Sensor Usage](https://github.com/Nicodaube/Grisp_robot/wiki/Sensor-usage)
 

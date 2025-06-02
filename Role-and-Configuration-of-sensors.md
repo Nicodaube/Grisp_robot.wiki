@@ -30,6 +30,9 @@ The ID of the GRiSP board defined as the binary number formed by the board jumpe
 
 <img src="https://github.com/Nicodaube/Grisp_robot/blob/main/Wiki_images/img/jumpers.jpg" alt="jumpers" width="400"/>
 
+## Sensor's limitations
+
+Due to the caracteristics of the Pmod Maxsonar, the position determination using only the sonars is really unprecise. The sonar can't measure range closer than 15.24cm and has a precision of around 5cm between 15.24cm and 50.8cm. All these information are taken from this [Maxsonar datasheet](https://maxbotix.com/pages/lv-maxsonar-ez-datasheet)
 
 | [:arrow_backward: Previous Page](https://github.com/Nicodaube/Grisp_robot/wiki/Sensor-Construction)  | [:house:](https://github.com/Nicodaube/Grisp_robot/wiki/Home) | [:arrow_forward: Next Page](https://github.com/Nicodaube/Grisp_robot/wiki/Sensor-usage)
 | --- | --- | ---

@@ -35,5 +35,5 @@ sudo reboot
 Relaunch Arduino IDE and upload the code.
 It should work. :heavy_check_mark: 
 
-| [:arrow_backward: Previous Page] (https://github.com/Nicodaube/balancing_robot/wiki/Deploy-Software)  | [:house:](https://github.com/Nicodaube/Grisp_robot/wiki/Home/_edit) | :heavy_equals_sign: 
+| [:arrow_backward: Previous Page](https://github.com/Nicodaube/balancing_robot/wiki/Deploy-Software)  | [:house:](https://github.com/Nicodaube/Grisp_robot/wiki/Home) | :heavy_equals_sign: 
 | --- | --- | ---

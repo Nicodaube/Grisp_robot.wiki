@@ -27,3 +27,6 @@ You will also need to modify the USB cables you bought. Use tin soldering to ext
 ## Step 3 : Wiring it all
 
 Now, you may start to build your cables following the schematic hereafter. Beware of the length of your cables, or you will have a hard time building your robot.
+
+| [:arrow_backward: Previous Page](https://github.com/Nicodaube/balancing_robot/wiki/Robot-Material-requirements) | [:house:](https://github.com/Nicodaube/Grisp_robot/wiki/Home) | [:arrow_forward: Next Page](https://github.com/Nicodaube/balancing_robot/wiki/Robot-Construction)
+| --- | --- | ---

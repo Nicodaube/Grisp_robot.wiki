@@ -155,3 +155,6 @@ rebar3 plugins upgrade rebar3_grisp
 At this point you should be able to deploy the demo app in the grisp tutorials.
 
 :bangbang: Beware though to the naming of your folders, as of writing the "é" characters and numbers in the name create error :bangbang: 
+
+| :heavy_equals_sign:  | [:house:](https://github.com/Nicodaube/Grisp_robot/wiki/Home/_edit) | [:arrow_forward: Next Page](https://github.com/Nicodaube/balancing_robot/wiki/Deploy-Software)
+| --- | --- | ---

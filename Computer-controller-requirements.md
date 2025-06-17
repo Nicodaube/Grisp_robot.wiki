@@ -17,6 +17,8 @@ pip install pygame
 pip install pygame-gui
 pip install numpy
 pip install pyserial
+pip install pandas
+pip install matplotlib
 ```
 If you note a problem where python can't find pygame-gui, a quick fix is to uninstall the pygame module, uninstall pygame-ce (installed with pygame) and reinstall only pygame-ce.
 

@@ -34,7 +34,7 @@ Once completely setup, you can press start. The controller will then broadcast :
 
 Once the start message is received, the sensor's main process will search for the other sensor in the room and spawn all the **hera_measure** processes (__Sonar_sensor__, __Target_angle__ (may dissapear)). 
 
-# Data used to determine the robot position
+# Sonar measure logic
 
 ## Sonar measure protocol
 

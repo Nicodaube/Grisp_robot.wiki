@@ -1,57 +1,64 @@
 # Sensor Startup
 
-To get to this step you will **need** to have a copy of the [Laptop Controller](https://github.com/Nicodaube/Grisp_robot/wiki/Computer-controller-requirements) running on the same network. As the Controller's IP is harcoded for now, you may have to change it in the _Laptop_Controller/Server.py_ file (see line 8). 
+To get to this step you will **need** to have a copy of the [Laptop Controller](https://github.com/Nicodaube/Grisp_robot/wiki/Computer-controller-requirements) running on the same network. As the Controller's IP is harcoded for now, you may have to change it in the _Laptop_Controller/Server.py_ file (see line 8).
 
-:exclamation: For this project, we used an Iphone as personal hotspot, giving IP addresses of type **172.x.x.x**, if you use a different configuration, you may have to modify some configuration files. :exclamation: 
+:exclamation: For this project, we used an Iphone as personal hotspot, giving IP addresses of type **172.x.x.x**, if you use a different configuration, you may receive a different configuration. :exclamation: 
 
 During startup, Hera will try to pair with the network you have configured. It takes up a bit of time to be done, especially if there are several sensors trying to connect at once. The sensors use the [subscription module of Hera](https://github.com/Nicodaube/hera) to get a notification of succesful connection.
 * :yellow_circle: GRiSP LEDs flash yellow : The sensor is configuring, it tries to connect to the set WiFi.
-* :red_circle: GRiSP LEDs flash red : Error in the pairing process. In that case, the sensor will retry to connect. If it stays that way, it may indicate a problem with your network (if using a mobile hotspot, try to relaunch it).
+* :red_circle: GRiSP LEDs flash red : Error in the pairing process, often just an impossibility to join the network. In that case, the sensor will keep trying to connect. If the LEDs stay red for more than 8 seconds (maximum timeout time of hera_com), it may indicate a problem with your network (if using a mobile hotspot, try to relaunch it).
 * :white_circle: GRiSP LEDs flash white : The GRiSP successfully connected to WiFI. It now waits for a ping from the controller.
 * :green_circle: GRiSP LEDs flash green : The GRiSP successfully paired to the controller. It now waits for the controller to start the system.
+* :green_circle: GRiSP LEDs lit green : The system has started and starts computing data.
 
-Once a sensor managed to connect to the network, it will automatically send a _Hello_ message to the python server. The server will reply with a _Ack_ message. If the message is somehow lost and no acknowledgment arrives at the sensor, a new _hello_ will be sent every 5 seconds. 
+Once a sensor managed to connect to the network, it will automatically send a _Hello_ message to the python server. The server will reply with a _Ack_ message. If the message is somehow lost and no acknowledgment arrives at the sensor, a new _hello_ will be sent every 5 seconds.
 
-# Measurement Startup
+# System Configuration Phase
 
-Once your sensor(s) is/are connected, you will need to place them in a room in the controller's UI. This information will be used by the controller to compute it's real position and angle in the total building's "grid". If you need information on how to set up sensors in a room, see the [controller tutorial](https://github.com/Nicodaube/Grisp_robot/wiki/Controller-Tutorial). If you made a mistake creating your configuration, no worries ! You can simply exit the controller. This will send a message to all sensors to reset their data and go back to the controller discovery phase.
+Once your sensor are connected, you will need to place them in a room in the controller's UI. This information will be used by the controller to compute it's real position and angle in the total building's "grid". If you need information on how to set up sensors in a room, see the [controller tutorial](https://github.com/Nicodaube/Grisp_robot/wiki/Controller-Tutorial). If you made a mistake creating your configuration, no worries ! You can simply exit the controller. This will send a message to all sensors to reset their data and go back to the controller discovery phase.
 
 :exclamation: all nonplaced sensors will be ignored :exclamation: 
 
-Once completely setup, you can press start. This will broadcast : 
+Once completely setup, you can press start. The controller will then broadcast : 
 * All sensors Ids, positions (on the x, y and z axis), angles, room placement, IPs and Ports.
 * The robot initial position (x and y axis), angle, room of origin, IP and Port
-All the sensors should receive all configuration messages. If not, the sensors will form a gossip network.
+* All the rooms edges (represented by the top left corner and the bottom right corner)
 
 :exclamation: Both the python server and the sensors use a UDP typed communication, which means that **communication is unreliable** :exclamation: 
 
-When a sonar receives all the other sonar positions, it will be able to start working (based on the data it computes, and the ones it gets). At this point, both LEDS will turn :green_circle: green.
+:bell: To ensure that all devices receive all configuration messages, every message is resent by the server while all used devices haven't acknowledged all configuration messages (with a limit of 10 tries). If a message is never acknowledged. The whole system resets and you need to restart the controller.
+
+:exclamation: The only message that does not wait for an acknowledgment is the start message, in case of a missed message, this can cause unexpected behavior :exclamation: 
+
+# Measurement Startup
+
+Once the start message is received, the sensor's main process will search for the other sensor in the room and spawn all the **hera_measure** processes (__Sonar_sensor__, __Target_angle__ (may dissapear)). 
 
 # Data used to determine the robot position
 
-## Absolute data
+## Sonar measure protocol
 
-To compute the robot position, a series of absolute data are used : 
-
-* **The sensors position** : Computed at configuration time by the Controller, it allows the whole system to be based on the same referential (grid). Each sensor knows its own position on this grid and the position of all other sensors.
-
-* **The data gathered by the different sonars** : Each sensor is equipped with a [Pmod MaxSonar] (https://cdn.shopify.com/s/files/1/0550/8091/0899/files/I2CXL-MAXSONAR-EZ_DATASHEET-PD11848.pdf?v=1699290657) that gives measurements in inches between 6 and 255 inches (25.24 and 650 cm). We decided to make the conversion to cm directly (*2.54) so us developers could make sense of the data computed by the sonar. This data is then transformed using a simple pythagorian formula to get the ground distance between the wall and the robot. This data is propagated through the network as a gossip (each receiver transmits the data to all its known devices).
-
-Since multiple sonars working in the same environment at the same time can create interference, the measurement follows a specific protocol. The sensor first tries to find an other sensor in its room. If there is one, it will send a _measure_ message to that sensor, preventing it to make a measurement at the same time. When receiving a _measure_ message, a sensor waits a random amount of time before trying to make a new measure. If there is no sensor in its room, it just makes the measurement.
+### Sonar hardware
+Each sensor is equipped with a [Pmod MaxSonar](https://cdn.shopify.com/s/files/1/0550/8091/0899/files/I2CXL-MAXSONAR-EZ_DATASHEET-PD11848.pdf?v=1699290657) that gives measurements in inches between 6 and 255 inches (25.24 and 650 cm).
 
 <img src="https://github.com/Nicodaube/Grisp_robot/blob/main/Wiki_images/img/Pmod_sonar.png" alt="Pmod_sonar" width="300"/>
 
-* **The angle between the sensor and the robot** : Knowing the distance between each sensors (through position) and between the sensors and the robot (sonar), we can use the [Law of cosines](https://www.bibmath.net/dico/index.php?action=affiche&quoi=./a/alkashi.html) to get the actual angle between each sensor and the robot.
+### General sonar protocol
 
-<img src="https://github.com/Nicodaube/Grisp_robot/blob/main/Wiki_images/img/CosineLaw2.png" alt="Pmod_sonar" width="300"/>
+Since multiple sonars working in the same environment at the same time can create interference, the measurement follows a specific protocol. We implemented a personalized protocol based on the [time-division multiplexing protocol](https://en.wikipedia.org/wiki/Time-division_multiplexing). 
 
-$$
-\begin{align}
-d_{R2}^2 &= d_{R1}^2 + d_{12}^2 - 2 \cdot d_{R1} \cdot d_{12} \cdot \cos(\alpha) \\
-2 \cdot d_{R1} \cdot d_{12} \cdot \cos(\alpha) &= d_{R1}^2 + d_{12}^2 - d_{R2}^2 \\
-\alpha &= \arccos\left( \frac{d_{R1}^2 + d_{12}^2 - d_{R2}^2}{2 \cdot d_{R1} \cdot d_{12}} \right)
-\end{align}
-$$
+The sensors use several macros for this multiplexing. The __TIMESLOT_SIZE__ is the total length of the timeslot. The __MEASURING_SLOT__ corresponds to the size of the allowed measures slot (see next paragraph for explanation). The last relevant macro is  __TIMEOUT__, which, in the **hera_measure** behavior, corresponds to the time between two different calls to the "measure" function. 
+
+To configure this time-division multiplexing, each __Sonar_sensor__ process sends at startup a "handshake" message to the other sensor in the room. This message contains a random number (called __Priority__) and a timestamp. When each sensor receives their handshake message, the __Priority__ of both sensors is used to determine which will compute when. The "master" sensor (naming is legacy, is has no implication) can measure in a window of length __MEASURING_SLOT__ centered around the 0 time of each timeslot. On the other hand, the "slave" sensor can measure in a window of same size centered around the middle of the timeslot.
+
+### Measure manipulation
+
+We decided to make the conversion from inches to cm directly (*2.54) so us developers could make sense of the data computed by the sonar. This data is then transformed using a simple pythagorian formula to get the ground distance between the wall and the robot. Of course, if the sensor is at a height lower than __ROBOT_HEIGHT__, this computation is not needed. Since the Pmod MaxSonar has quite a bit of noise and that even with time-division multiplexing, multi-path still causes interference (at least in our small test environment), the measure is then checked. There are two ways for a measure to be accepted : 
+
+1) The measure is in a range of __MEASURE_ACCEPTABLE_RANGE__ around the last measure. This allows to filter some high noise spikes.
+2) No measure has been accepted for more than __MAX_MEASURE_INTERVAL__.
+
+If one of those condition is met, then the robot accepts the measure. To further reduce the effect of noise and multi-path interference in the measure, we also apply an [exponential smoothing](https://en.wikipedia.org/wiki/Exponential_smoothing) with an $\alpha$ factor equal to __SMOOTHING_FACTOR__. 
 
 # Summary
 

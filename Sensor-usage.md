@@ -2,7 +2,7 @@
 
 To get to this step you will **need** to have a copy of the [Laptop Controller](https://github.com/Nicodaube/Grisp_robot/wiki/Computer-controller-requirements) running on the same network. As the Controller's IP is harcoded for now, you may have to change it in the _Laptop_Controller/Server.py_ file (see line 8).
 
-:exclamation: For this project, we used an Iphone as personal hotspot, giving IP addresses of type **172.x.x.x**, if you use a different configuration, you may receive a different configuration. :exclamation: 
+:exclamation: For this project, we used an ESP32 as WiFi AP, if you use a different device, such as a Iphone as personal hotspot, giving IP addresses of type **172.x.x.x**, you may receive a different configuration. :exclamation: 
 
 During startup, Hera will try to pair with the network you have configured. It takes up a bit of time to be done, especially if there are several sensors trying to connect at once. The sensors use the [subscription module of Hera](https://github.com/Nicodaube/hera) to get a notification of succesful connection.
 * :yellow_circle: GRiSP LEDs flash yellow : The sensor is configuring, it tries to connect to the set WiFi.

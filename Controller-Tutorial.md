@@ -1,3 +1,9 @@
+## Launching the controller
+
+Use the bash script in the controller directory to launch the controller. It will automatically fetch your Ip adress to create a correct server.
+
+```./run.sh```
+
 ## Controlling the robot :robot: 
 
 On the top in the middle of the screen, you will see a green dot. This green dot corresponds to the actions currently being sent to the robot. The controls are as follows.
@@ -35,5 +41,5 @@ In addition to the action, you must set a duration to the action by adding " : "
 
 :exclamation: Attention, due to communication and computation times, the predefined trajectories may oscillate around the desired trajectories :exclamation: 
 
-To load the defined trajectory, run the code with `./run $NAME_OF_THE_TRAJECTORY`
+To load the defined trajectory, run the code with `./run.sh $NAME_OF_THE_TRAJECTORY`
 

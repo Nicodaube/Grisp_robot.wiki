@@ -10,6 +10,7 @@ During startup, Hera will try to pair with the network you have configured. It t
 * :white_circle: GRiSP LEDs flash white : The GRiSP successfully connected to WiFI. It now waits for a ping from the controller.
 * :green_circle: GRiSP LEDs flash green : The GRiSP successfully paired to the controller. It now waits for the controller to start the system.
 * :green_circle: GRiSP LEDs lit green : The system has started and starts computing data.
+* :blue_circle: GRiSP LEDS lit blue : The room waits for the robot to enter its jurisdiction before starting up.
 
 Once a sensor managed to connect to the network, it will automatically send a _Hello_ message to the python server. The server will reply with a _Ack_ message. If the message is somehow lost and no acknowledgment arrives at the sensor, a new _hello_ will be sent every 5 seconds.
 
@@ -45,42 +46,19 @@ Each sensor is equipped with a [Pmod MaxSonar](https://cdn.shopify.com/s/files/1
 
 ### General sonar protocol
 
-Since multiple sonars working in the same environment at the same time can create interference, the measurement follows a specific protocol. We implemented a personalized protocol based on the [time-division multiplexing protocol](https://en.wikipedia.org/wiki/Time-division_multiplexing). 
+Since multiple sonars working in the same environment at the same time can create interference, the measurement follows a specific protocol. We implemented a personalized protocol based on the [time-division multiplexing protocol](https://en.wikipedia.org/wiki/Time-division_multiplexing). This is done using the __clock_ticker__ module. 
 
-The sensors use several macros for this multiplexing. The __TIMESLOT_SIZE__ is the total length of the timeslot. The __MEASURING_SLOT__ corresponds to the size of the allowed measures slot (see next paragraph for explanation). The last relevant macro is  __TIMEOUT__, which, in the **hera_measure** behavior, corresponds to the time between two different calls to the "measure" function. 
+The sensors use several macros for this multiplexing. The __TIMESLOT_SIZE__ is the total length of the timeslot. Each sensor is takes a measure when it receives a "tick" message comming from the clock_ticker. 
 
-To configure this time-division multiplexing, each __Sonar_sensor__ process sends at startup a "handshake" message to the other sensor in the room. This message contains a random number (called __Priority__) and a timestamp. When each sensor receives their handshake message, the __Priority__ of both sensors is used to determine which will compute when. The "master" sensor (naming is legacy, is has no implication) can measure in a window of length __MEASURING_SLOT__ centered around the 0 time of each timeslot. On the other hand, the "slave" sensor can measure in a window of same size centered around the middle of the timeslot.
+To configure this time-division multiplexing, each __Sonar_sensor__ process sends at startup a "handshake" message to the other sensor in the room. This message contains a random number (called __Priority__) and a timestamp. When each sensor receives their handshake message, the __Priority__ of both sensors is used to determine which will compute when. The "master" sensor (naming is legacy) will spawn the clock_ticker process. This process will then send a tick to the master at the beginning of each timeslot and one to the slave at the middle mark of each timeslot.
 
 ### Measure manipulation
 
-We decided to make the conversion from inches to cm directly (*2.54) so us developers could make sense of the data computed by the sonar. This data is then transformed using a simple pythagorian formula to get the ground distance between the wall and the robot. Of course, if the sensor is at a height lower than __ROBOT_HEIGHT__, this computation is not needed. Since the Pmod MaxSonar has quite a bit of noise and that even with time-division multiplexing, multi-path still causes interference (at least in our small test environment), the measure is then checked. There are two ways for a measure to be accepted : 
+We decided to make the conversion from inches to cm directly (*2.54) so us developers could make sense of the data computed by the sonar. This data is then transformed using a simple pythagorian formula to get the ground distance between the wall and the robot. Of course, if the sensor is at a height lower than __ROBOT_HEIGHT__, this computation is not needed. Since the Pmod MaxSonar has quite a bit of noise and that even with time-division multiplexing, multi-path still causes interference (at least in our small test environment), the measure is then filtered (the parameters are set as macros) :
 
-1) The measure is in a range of __MEASURE_ACCEPTABLE_RANGE__ around the last measure. This allows to filter some high noise spikes.
-2) No measure has been accepted for more than __MAX_MEASURE_INTERVAL__.
-
-If one of those condition is met, then the robot accepts the measure. To further reduce the effect of noise and multi-path interference in the measure, we also apply an [exponential smoothing](https://en.wikipedia.org/wiki/Exponential_smoothing) with an $\alpha$ factor equal to __SMOOTHING_FACTOR__. 
-
-# Summary
-
-Here you can find a final state machine explaining the general state change that a sensor goes through during all tests.
-
-Legend : 
-* **a**: WiFi connection completed.
-* **b**: WiFi connection timed out, new try.
-* **c**: WiFi connection completed.
-* **d**: No ping received from server.
-* **e**: Ping received, sending hello.
-* **f**: No Ack received.
-* **g**: Initial config finished.
-* **h**: Exit received from server.
-* **i**: Start and initial information received from server, The robot is in the sensors room, starting measures and position computation.
-* **j**: Start and initial information received from server, The robot is not in the sensor's room, starting measures and position computation.
-* **k**: Exit received from server.
-* **l**: The robot exits the sensor's room.
-* **m**: The robot enters the sensor's room.
-* **n**: Exit received from server.
-
-<img src="https://github.com/Nicodaube/Grisp_robot/blob/main/Wiki_images/img/Sensor_FSM.png" alt="jumpers" width="1200"/>
+1) A Low-Pass filter (uses the LPF_ALPHA macro)
+2) A Hampel filter (uses Hampel_Window size and N_SIG)
+3) A Median Smoothing filter (uses the SMOOTHING_WINDOW)
 
 | [:arrow_backward: Previous Page](https://github.com/Nicodaube/Grisp_robot/wiki/Role-and-Configuration-of-sensors)  | [:house:](https://github.com/Nicodaube/Grisp_robot/wiki/Home) | :heavy_equals_sign:
 | --- | --- | ---

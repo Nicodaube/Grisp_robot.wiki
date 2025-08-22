@@ -52,6 +52,8 @@ The sensors use several macros for this multiplexing. The __TIMESLOT_SIZE__ is t
 
 To configure this time-division multiplexing, each __Sonar_sensor__ process sends at startup a "handshake" message to the other sensor in the room. This message contains a random number (called __Priority__) and a timestamp. When each sensor receives their handshake message, the __Priority__ of both sensors is used to determine which will compute when. The "master" sensor (naming is legacy) will spawn the clock_ticker process. This process will then send a tick to the master at the beginning of each timeslot and one to the slave at the middle mark of each timeslot.
 
+❗ The clock checks the position of the robot before sending the tick message, meaning the measures are not taken if the robot is not in the room❗ 
+
 ### Measure manipulation
 
 We decided to make the conversion from inches to cm directly (*2.54) so us developers could make sense of the data computed by the sonar. This data is then transformed using a simple pythagorian formula to get the ground distance between the wall and the robot. Of course, if the sensor is at a height lower than __ROBOT_HEIGHT__, this computation is not needed. Since the Pmod MaxSonar has quite a bit of noise and that even with time-division multiplexing, multi-path still causes interference (at least in our small test environment), the measure is then filtered (the parameters are set as macros) :
@@ -59,6 +61,7 @@ We decided to make the conversion from inches to cm directly (*2.54) so us devel
 1) A Low-Pass filter (uses the LPF_ALPHA macro)
 2) A Hampel filter (uses Hampel_Window size and N_SIG)
 3) A Median Smoothing filter (uses the SMOOTHING_WINDOW)
+
 
 | [:arrow_backward: Previous Page](https://github.com/Nicodaube/Grisp_robot/wiki/Role-and-Configuration-of-sensors)  | [:house:](https://github.com/Nicodaube/Grisp_robot/wiki/Home) | :heavy_equals_sign:
 | --- | --- | ---

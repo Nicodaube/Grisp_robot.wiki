@@ -35,13 +35,5 @@ In addition to the action, you must set a duration to the action by adding " : "
 
 :exclamation: Attention, due to communication and computation times, the predefined trajectories may oscillate around the desired trajectories :exclamation: 
 
-To load the defined trajectory, run the code with `python3 Controller.py $NAME_OF_THE_TRAJECTORY`
-
-
-## Saving a configuration
-
-The Controllers allows you to save different room configuration. To save a config, click on the **save** button. A pop-up will open. Just fill in the save name and click submit. To load a config, click on load and select the file you want to load.
-## Zooming
-
-The Controller includes a way to zoom in and out on the previsualized building. To modify the zoom, just click on the icons in the lower right corner. :exclamation: At the moment, only works with one room.
+To load the defined trajectory, run the code with `./run $NAME_OF_THE_TRAJECTORY`
 

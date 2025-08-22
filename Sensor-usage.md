@@ -10,7 +10,7 @@ During startup, Hera will try to pair with the network you have configured. It t
 * :white_circle: GRiSP LEDs flash white : The GRiSP successfully connected to WiFI. It now waits for a ping from the controller.
 * :green_circle: GRiSP LEDs flash green : The GRiSP successfully paired to the controller. It now waits for the controller to start the system.
 * :green_circle: GRiSP LEDs lit green : The system has started and starts computing data.
-* :blue_circle: GRiSP LEDS lit blue : The room waits for the robot to enter its jurisdiction before starting up.
+* :large_blue_circle: GRiSP LEDS lit blue : The room waits for the robot to enter its jurisdiction before starting up.
 
 Once a sensor managed to connect to the network, it will automatically send a _Hello_ message to the python server. The server will reply with a _Ack_ message. If the message is somehow lost and no acknowledgment arrives at the sensor, a new _hello_ will be sent every 5 seconds.
 

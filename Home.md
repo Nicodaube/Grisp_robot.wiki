@@ -35,7 +35,6 @@
 ## Utilities
 
 * :pushpin: [Some encountered errors and fixes](https://github.com/Nicodaube/Grisp_robot/wiki/Encountered-errors-and-fixes)
-* :pushpin: [How did we test our system](https://github.com/Nicodaube/Grisp_robot/wiki/Test-introduction)
 
 ## Various
 
